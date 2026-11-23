@@ -478,14 +478,15 @@
             const zip = document.getElementById('req-zip').value;
             const qty = document.getElementById('req-qty').value;
 
+            const esc = (v) => String(v).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
             confirmDetails.innerHTML = `
-              <div class="confirm-item"><span class="confirm-label">Name</span><span class="confirm-value">${name}</span></div>
-              <div class="confirm-item"><span class="confirm-label">Phone</span><span class="confirm-value">${phone}</span></div>
-              <div class="confirm-item"><span class="confirm-label">E-Mail</span><span class="confirm-value">${email}</span></div>
-              <div class="confirm-item"><span class="confirm-label">Country</span><span class="confirm-value">${country}</span></div>
-              <div class="confirm-item"><span class="confirm-label">Address</span><span class="confirm-value">${address}</span></div>
-              <div class="confirm-item"><span class="confirm-label">Zip Code</span><span class="confirm-value">${zip}</span></div>
-              <div class="confirm-item"><span class="confirm-label">Quantity</span><span class="confirm-value">${qty}</span></div>
+              <div class="confirm-item"><span class="confirm-label">Name</span><span class="confirm-value">${esc(name)}</span></div>
+              <div class="confirm-item"><span class="confirm-label">Phone</span><span class="confirm-value">${esc(phone)}</span></div>
+              <div class="confirm-item"><span class="confirm-label">E-Mail</span><span class="confirm-value">${esc(email)}</span></div>
+              <div class="confirm-item"><span class="confirm-label">Country</span><span class="confirm-value">${esc(country)}</span></div>
+              <div class="confirm-item"><span class="confirm-label">Address</span><span class="confirm-value">${esc(address)}</span></div>
+              <div class="confirm-item"><span class="confirm-label">Zip Code</span><span class="confirm-value">${esc(zip)}</span></div>
+              <div class="confirm-item"><span class="confirm-label">Quantity</span><span class="confirm-value">${esc(qty)}</span></div>
             `;
 
             stepForm.style.display = 'none';
