@@ -17,7 +17,8 @@ button{font:inherit;color:inherit;background:none;border:0;border-radius:0;curso
 
 /* 1. doors */
 #doors{height:100vh;height:100dvh;display:grid;grid-template-columns:repeat(3,1fr)}
-#doors a{display:grid;place-items:center}
+#doors a{display:grid;place-items:center;background:#e5e5e5}
+#doors a:active,#doors a:focus-visible{background:#fef200;outline:0}
 
 /* 2. one book at a time */
 #books{position:fixed;inset:0;overflow:hidden;background:#e5e5e5}
@@ -25,8 +26,9 @@ button{font:inherit;color:inherit;background:none;border:0;border-radius:0;curso
 #stage div.on{opacity:1}
 #stage img{display:block;width:auto;max-width:none}
 #books nav,#cap,#mm{position:absolute;z-index:3;color:#fff;mix-blend-mode:difference;white-space:nowrap}
-#books nav{left:var(--m);top:var(--m)}
-#cap{left:var(--m);bottom:var(--m)}#mm{right:var(--m);bottom:var(--m)}
+#books nav{left:var(--m);top:10px;display:flex;gap:15px}
+#books [aria-current]{color:#494949}
+#cap{left:var(--m);bottom:10px}#mm{right:var(--m);bottom:10px}
 .half{position:absolute;z-index:2;top:0;bottom:0;width:50%;color:#fff;mix-blend-mode:difference;display:flex;align-items:center;padding:0 var(--m)}
 .half i{font-style:normal;opacity:0}
 .prev{left:0}.next{right:0;justify-content:flex-end}
@@ -69,7 +71,7 @@ form div button{text-decoration:underline;text-underline-offset:3px;text-decorat
 
 @media(hover:hover){
   a:hover,.bar button:hover,.row:hover,.in button:hover{color:var(--off)}
-  #doors a:hover{color:inherit;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+  #doors a:hover{color:inherit;background:#fef200}
   #books a:hover{color:#888}
   .half:hover,.show .half:hover{color:#fff}.half:hover i{opacity:1}
 }

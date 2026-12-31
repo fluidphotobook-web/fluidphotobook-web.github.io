@@ -10,21 +10,15 @@ const BOOKS = [
    n:15, film:1, bg:'#e5e5e5', w:148, h:210, k:957/895, text:'A portrait zine of Kim Sihun, gathered from quiet, unplanned moments over a single season.', more:[['ISBN','979-11-220971-1-5']]},
   {id:'leo', title:'Leo', line:'Zines', year:2026, krw:'10,000 KRW', eur:'7 EUR', status:'Accepting Requests',
    n:9, film:1, bg:'#e5e5e5', w:148, h:210, k:815/763, text:'A portrait zine of Leo, built from fleeting gestures and the spaces around them.', more:[['ISBN','979-11-220971-2-2']]},
-  {id:'25', title:'fluid ’25', line:'Fluidpaper', year:2025, krw:'40,000 KRW', eur:'29 EUR', status:'Accepting Requests',
+  {id:'25', title:'fluid ’25', line:'fluidpaper', year:2025, krw:'40,000 KRW', eur:'29 EUR', status:'Accepting Requests',
    n:14, bg:'#000', w:280, h:350, k:1.08, text:'fluid ’25 shows fragmented and random experiences encountered by photographer Kang Minje over a specific period, reinterpreting them through visual imagery and attempting a poetic connection.', more:[['Pages','124p'],['Binding','Pamphlet stitch']]},
-  {id:'24', title:'fluid ’24', line:'Fluidpaper', year:2024, krw:'30,000 KRW', eur:'22 EUR', status:'Out of paper',
+  {id:'24', title:'fluid ’24', line:'fluidpaper', year:2024, krw:'30,000 KRW', eur:'22 EUR', status:'Out of paper',
    n:23, bg:'#1a1b19', cover:'#e5e5e5', w:210, h:285, k:1, text:'fluid ’24 is the conceptual beginning of our photography practice. A compilation of works defining the conceptual start of fluid.', more:[['Pages','90p']]}
 ];
-/* Colours taken from the books themselves: covers, prints and film frames. */
-const INKS = ['#fef200','#918e3d','#7995c0','#b58549','#9abedd','#9c8ba0','#c1523f','#748e94','#949e84','#4f86bd'];
 
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const make = (tag, props = {}, ...kids) => { const e = Object.assign(document.createElement(tag), props); e.append(...kids); return e; };
 const store = {get(k){try{return localStorage.getItem(k)}catch{return null}}, set(k,v){try{localStorage.setItem(k,v)}catch{}}};
-
-/* doors */
-const inks = [...INKS].sort(() => Math.random() - .5);
-$$('#doors a').forEach((a, i) => a.style.background = inks[i]);
 
 /* one book at a time, at relative size */
 let cur = 0;
@@ -118,7 +112,7 @@ const setFilter = f => {
   rows.forEach(r => r.li.hidden = f !== 'All' && r.b.line !== f);
   $$('#filter button').forEach(x => x.setAttribute('aria-pressed', x.textContent === f));
 };
-['All','Fluidpaper','Monographs','Zines'].forEach(f => { const x = make('button', {textContent:f}); x.onclick = () => setFilter(f); $('#filter').append(x); });
+['All','fluidpaper','Monographs','Zines'].forEach(f => { const x = make('button', {textContent:f}); x.onclick = () => setFilter(f); $('#filter').append(x); });
 const setMoney = m => {
   money = m; store.set('cur', m);
   rows.forEach(r => r.price.textContent = r.b[m]);
