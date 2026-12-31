@@ -1,231 +1,52 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <title>fluid</title>
-    <link rel="stylesheet" href="css/style.css?v=20261013d" />
-  </head>
-  <body id="index-body">
+<head>
+<meta charset="utf-8">
+<title>fluidpaper</title>
+<meta name="description" content="fluid is a photography practice and art book imprint founded by Kang Minje.">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
+<link rel="apple-touch-icon" href="apple-icon-180x180.png">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preload" href="font/instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css?v=20261231">
+</head>
+<body>
+<div id="load" aria-hidden="true"><img src="img/logo.png" alt=""></div>
 
+<main id="doors" data-view>
+  <a href="#fluidpaper">fluidpaper</a>
+  <a href="#monographs">monographs</a>
+  <a href="#zines">zines</a>
+</main>
 
-    <a id="logo" class="logo" href="index.html">fluid</a>
+<main id="books" data-view hidden>
+  <nav aria-label="Main"><a href="#home">fluid</a>, <a href="#index">Index</a>, <a href="#about">About</a></nav>
+  <div id="stage"></div>
+  <button class="half prev" aria-label="Previous book"><i>↓</i></button>
+  <button class="half next" aria-label="Next book"><i>↓</i></button>
+  <a id="cap" href="#index"></a>
+  <p id="mm"></p>
+</main>
 
-    <nav class="menu-top" aria-label="Secondary">
-      <a href="index.html" id="fluidpaper-link">fluidpaper</a>
-      <a href="index.html?view=monographs" class="monographs">monographs</a>
-      <a href="index.html?view=zines" class="zines">zines</a>
+<div id="paper" hidden>
+  <header>
+    <nav class="bar" aria-label="Main">
+      <a href="#home">fluid</a><a href="#books">Books</a><a href="#index" data-nav="index">Index</a><a href="#about" data-nav="about">About</a>
+      <span class="end"><button data-cur="krw">KRW</button><button data-cur="eur">EUR</button></span>
     </nav>
-    <nav class="menu" aria-label="Primary">
-      <a href="about.html">About</a>
-      <a href="mailto:info@kangminje.com?Subject=[ fluid ]">Contact</a>
-      <a href="https://www.instagram.com/fluidpaper">Instagram</a>
-    </nav>
-
-    <div class="wrap">
-      <div class="divider" aria-hidden="true"></div>
-
-      <section class="strip" id="issues" aria-label="Issues">
-        <article class="card fluidpaper-item">
-          <div class="cover-container">
-            <a href="fluid-no2.html" class="img">
-              <img class="cover-front" src="srcs/img/thumb/fluid_25(cover_front).jpg" alt="fluid '25" />
-              <img class="cover-back" src="srcs/img/thumb/fluid_vol2(cover_back).jpg" alt="fluid '25 back" />
-            </a>
-            <div class="meta">
-              <a href="fluid-no2.html" class="meta-link"><span class="meta-1"><span class="meta-title">fluid '25</span><br />2025</span></a>
-              <span class="meta-2">Accepting Requests</span>
-            </div>
-          </div>
-        </article>
-
-        <article class="card fluidpaper-item">
-          <div class="cover-container">
-            <a href="fluid-no1.html" class="img">
-              <img class="cover-front" src="srcs/img/thumb/fluid_24(cover_front).jpg" alt="fluid '24" />
-              <img class="cover-back" src="srcs/img/thumb/fluid_24(cover_back).jpg" alt="fluid '24 back" />
-            </a>
-            <div class="meta">
-              <a href="fluid-no1.html" class="meta-link"><span class="meta-1"><span class="meta-title">fluid '24</span><br />2024</span></a>
-              <span class="meta-2">Out of paper</span>
-            </div>
-          </div>
-        </article>
-
-        <article class="card-last fluidpaper-item">
-          <span class="soon">Someday!</span>
-        </article>
-
-        <div class="monographs-grid mono-grid">
-          <a class="grid-item" href="haircuts.html">
-            <div class="grid-meta">
-              <div class="grid-title">Haircuts; various forms</div>
-              <div class="grid-price price-display" data-krw="80,000 KRW" data-eur="50 EUR">80,000 KRW</div>
-            </div>
-            <div class="grid-img-container">
-              <img class="grid-img-cover" src="srcs/img/others/haircuts_cover_1.jpg" alt="Haircuts; various forms cover" />
-              <img class="grid-img-inner" src="srcs/img/others/haircuts_thumb_hover.jpg" alt="Haircuts; various forms inner" />
-            </div>
-          </a>
-          <div class="grid-item">
-            <div class="grid-meta">
-              <div class="grid-title">N/A</div>
-              <div class="grid-price price-display" data-krw="- KRW" data-eur="- EUR">- KRW</div>
-            </div>
-            <div class="grid-img-container"></div>
-          </div>
-          <div class="grid-item">
-            <div class="grid-meta">
-              <div class="grid-title">N/A</div>
-              <div class="grid-price price-display" data-krw="- KRW" data-eur="- EUR">- KRW</div>
-            </div>
-            <div class="grid-img-container"></div>
-          </div>
-          <div class="grid-item">
-            <div class="grid-meta">
-              <div class="grid-title">N/A</div>
-              <div class="grid-price price-display" data-krw="- KRW" data-eur="- EUR">- KRW</div>
-            </div>
-            <div class="grid-img-container"></div>
-          </div>
-          <div class="grid-item">
-            <div class="grid-meta">
-              <div class="grid-title">N/A</div>
-              <div class="grid-price price-display" data-krw="- KRW" data-eur="- EUR">- KRW</div>
-            </div>
-            <div class="grid-img-container"></div>
-          </div>
-          <div class="grid-item">
-            <div class="grid-meta">
-              <div class="grid-title">N/A</div>
-              <div class="grid-price price-display" data-krw="- KRW" data-eur="- EUR">- KRW</div>
-            </div>
-            <div class="grid-img-container"></div>
-          </div>
-          <div class="grid-item">
-            <div class="grid-meta">
-              <div class="grid-title">N/A</div>
-              <div class="grid-price price-display" data-krw="- KRW" data-eur="- EUR">- KRW</div>
-            </div>
-            <div class="grid-img-container"></div>
-          </div>
-          <div class="grid-item">
-            <div class="grid-meta">
-              <div class="grid-title">N/A</div>
-              <div class="grid-price price-display" data-krw="- KRW" data-eur="- EUR">- KRW</div>
-            </div>
-            <div class="grid-img-container"></div>
-          </div>
-          <div class="grid-item">
-            <div class="grid-meta">
-              <div class="grid-title">N/A</div>
-              <div class="grid-price price-display" data-krw="- KRW" data-eur="- EUR">- KRW</div>
-            </div>
-            <div class="grid-img-container"></div>
-          </div>
-          <div class="grid-item">
-            <div class="grid-meta">
-              <div class="grid-title">N/A</div>
-              <div class="grid-price price-display" data-krw="- KRW" data-eur="- EUR">- KRW</div>
-            </div>
-            <div class="grid-img-container"></div>
-          </div>
-          <div class="grid-item">
-            <div class="grid-meta">
-              <div class="grid-title">N/A</div>
-              <div class="grid-price price-display" data-krw="- KRW" data-eur="- EUR">- KRW</div>
-            </div>
-            <div class="grid-img-container"></div>
-          </div>
-          <div class="grid-item">
-            <div class="grid-meta">
-              <div class="grid-title">N/A</div>
-              <div class="grid-price price-display" data-krw="- KRW" data-eur="- EUR">- KRW</div>
-            </div>
-            <div class="grid-img-container"></div>
-          </div>
-        </div>
-        <div class="monographs-grid zines-grid">
-          <a class="grid-item" href="sihun.html">
-            <div class="grid-meta">
-              <div class="grid-title">Kim Sihun</div>
-              <div class="grid-price price-display" data-krw="10,000 KRW" data-eur="7 EUR">10,000 KRW</div>
-            </div>
-            <div class="grid-img-container">
-              <img class="grid-img-cover" src="srcs/img/zines/sihun_cover_1.jpg" alt="Kim Sihun cover" />
-              <img class="grid-img-inner" src="srcs/img/zines/sihun_thumb_hover.jpg" alt="Kim Sihun inner" />
-            </div>
-          </a>
-          <a class="grid-item" href="leo.html">
-            <div class="grid-meta">
-              <div class="grid-title">Leo</div>
-              <div class="grid-price price-display" data-krw="10,000 KRW" data-eur="7 EUR">10,000 KRW</div>
-            </div>
-            <div class="grid-img-container">
-              <img class="grid-img-cover" src="srcs/img/zines/leo_cover_1.jpg" alt="Leo cover" />
-              <img class="grid-img-inner" src="srcs/img/zines/leo_thumb_hover.jpg" alt="Leo inner" />
-            </div>
-          </a>
-          <div class="grid-item">
-            <div class="grid-meta">
-              <div class="grid-title">N/A</div>
-              <div class="grid-price price-display" data-krw="- KRW" data-eur="- EUR">- KRW</div>
-            </div>
-            <div class="grid-img-container"></div>
-          </div>
-          <div class="grid-item">
-            <div class="grid-meta">
-              <div class="grid-title">N/A</div>
-              <div class="grid-price price-display" data-krw="- KRW" data-eur="- EUR">- KRW</div>
-            </div>
-            <div class="grid-img-container"></div>
-          </div>
-          <div class="grid-item">
-            <div class="grid-meta">
-              <div class="grid-title">N/A</div>
-              <div class="grid-price price-display" data-krw="- KRW" data-eur="- EUR">- KRW</div>
-            </div>
-            <div class="grid-img-container"></div>
-          </div>
-          <div class="grid-item">
-            <div class="grid-meta">
-              <div class="grid-title">N/A</div>
-              <div class="grid-price price-display" data-krw="- KRW" data-eur="- EUR">- KRW</div>
-            </div>
-            <div class="grid-img-container"></div>
-          </div>
-          <div class="grid-item">
-            <div class="grid-meta">
-              <div class="grid-title">N/A</div>
-              <div class="grid-price price-display" data-krw="- KRW" data-eur="- EUR">- KRW</div>
-            </div>
-            <div class="grid-img-container"></div>
-          </div>
-          <div class="grid-item">
-            <div class="grid-meta">
-              <div class="grid-title">N/A</div>
-              <div class="grid-price price-display" data-krw="- KRW" data-eur="- EUR">- KRW</div>
-            </div>
-            <div class="grid-img-container"></div>
-          </div>
-          <div class="grid-item">
-            <div class="grid-meta">
-              <div class="grid-title">N/A</div>
-              <div class="grid-price price-display" data-krw="- KRW" data-eur="- EUR">- KRW</div>
-            </div>
-            <div class="grid-img-container"></div>
-          </div>
-          <div class="grid-item">
-            <div class="grid-meta">
-              <div class="grid-title">N/A</div>
-              <div class="grid-price price-display" data-krw="- KRW" data-eur="- EUR">- KRW</div>
-            </div>
-            <div class="grid-img-container"></div>
-          </div>
-        </div>
-      </section>
-    </div>
-
-    <script defer src="js/script.js?v=20261013d"></script>
-  </body>
+    <div class="bar" id="filter" role="group" aria-label="Filter"></div>
+  </header>
+  <main id="index" data-view hidden><ul id="list"></ul></main>
+  <main id="about" data-view hidden>
+    <section>
+      <p>fluid (2024—) is a photography practice founded by <a href="https://kangminje.com">Kang Minje</a>. It is an ongoing attempt to summon photography into reality, specifically onto paper.</p>
+      <p>Beyond the annual fluidpaper series that captures the essence of our direction, the platform will introduce irregular publications and diverse creative lines, collaborating with a wide range of photographers and artists in future editions.</p>
+    </section>
+    <section><h2>Contact</h2><p><a href="mailto:info@kangminje.com">info@kangminje.com</a></p></section>
+    <section><h2>Instagram</h2><p><a href="https://www.instagram.com/fluidpaper">@fluidpaper</a></p></section>
+  </main>
+  <footer class="bar"><a href="mailto:info@kangminje.com">info@kangminje.com</a><a class="end" href="https://www.instagram.com/fluidpaper">Instagram</a></footer>
+</div>
+<script src="app.js?v=20261231"></script>
+</body>
 </html>
