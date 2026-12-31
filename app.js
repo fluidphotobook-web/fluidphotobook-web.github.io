@@ -4,11 +4,11 @@ const ENDPOINT = 'https://script.google.com/macros/s/AKfycbzJ1bRF1WWA0rlqkmBJVCl
 
 /* bg: ground behind the pictures. h: book height in mm. k: picture height / book height. */
 const BOOKS = [
-  {id:'haircuts', title:'Haircuts; various forms', line:'Monographs', year:2026, krw:'80,000 KRW', eur:'50 EUR', status:'Accepting Requests',
+  {id:'haircuts', title:'Haircuts; various forms', line:'monographs', year:2026, krw:'80,000 KRW', eur:'50 EUR', status:'Accepting Requests',
    n:6, film:1, bg:'#e5e5e5', w:240, h:310, k:951/889, text:'for all those in their fragile, volatile time', more:[['Edition','30 copies'],['ISBN','979-11-220971-0-8']]},
-  {id:'sihun', title:'Kim Sihun', line:'Zines', year:2026, krw:'10,000 KRW', eur:'7 EUR', status:'Accepting Requests',
+  {id:'sihun', title:'Kim Sihun', line:'zines', year:2026, krw:'10,000 KRW', eur:'7 EUR', status:'Accepting Requests',
    n:15, film:1, bg:'#e5e5e5', w:148, h:210, k:957/895, text:'A portrait zine of Kim Sihun, gathered from quiet, unplanned moments over a single season.', more:[['ISBN','979-11-220971-1-5']]},
-  {id:'leo', title:'Leo', line:'Zines', year:2026, krw:'10,000 KRW', eur:'7 EUR', status:'Accepting Requests',
+  {id:'leo', title:'Leo', line:'zines', year:2026, krw:'10,000 KRW', eur:'7 EUR', status:'Accepting Requests',
    n:9, film:1, bg:'#e5e5e5', w:148, h:210, k:815/763, text:'A portrait zine of Leo, built from fleeting gestures and the spaces around them.', more:[['ISBN','979-11-220971-2-2']]},
   {id:'25', title:'fluid ’25', line:'fluidpaper', year:2025, krw:'40,000 KRW', eur:'29 EUR', status:'Accepting Requests',
    n:14, bg:'#000', w:280, h:350, k:1.08, text:'fluid ’25 shows fragmented and random experiences encountered by photographer Kang Minje over a specific period, reinterpreting them through visual imagery and attempting a poetic connection.', more:[['Pages','124p'],['Binding','Pamphlet stitch']]},
@@ -112,7 +112,7 @@ const setFilter = f => {
   rows.forEach(r => r.li.hidden = f !== 'All' && r.b.line !== f);
   $$('#filter button').forEach(x => x.setAttribute('aria-pressed', x.textContent === f));
 };
-['All','fluidpaper','Monographs','Zines'].forEach(f => { const x = make('button', {textContent:f}); x.onclick = () => setFilter(f); $('#filter').append(x); });
+['All','fluidpaper','monographs','zines'].forEach(f => { const x = make('button', {textContent:f}); x.onclick = () => setFilter(f); $('#filter').append(x); });
 const setMoney = m => {
   money = m; store.set('cur', m);
   rows.forEach(r => r.price.textContent = r.b[m]);
